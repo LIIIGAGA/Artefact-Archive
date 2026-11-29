@@ -797,6 +797,10 @@
     .nav-links { gap: 16px; }
   }
 
+  /* 浅色模式换一张个人照片，深色模式保持原来的 */
+  .hero-photo--light { display: none; }
+  html[data-theme="light"] .hero-photo--light { display: block; }
+  html[data-theme="light"] .hero-photo--dark { display: none; }
   /* ── 主题：浅色模式（版式规范：默认深色；浅色用冷灰，不用米黄） ── */
   html[data-theme="light"] {
     --red: #C8000D; --red-dim: #E39BA1;
@@ -869,7 +873,8 @@
   <section id="hero">
     <div class="hero-photo-frame">
       <div class="hero-grid-bg"></div>
-      <img src="images/selfie.jpg" alt="Jiaying Li" class="hero-photo">
+      <img src="images/selfie.jpg" alt="Jiaying Li" class="hero-photo hero-photo--dark">
+      <img src="images/selfie-light.jpg" alt="Jiaying Li" class="hero-photo hero-photo--light" loading="lazy">
       <div class="hero-photo-label">// IMAGE_DATA — DECLASSIFIED</div>
     </div>
     <div class="hero-label">// FILE_001 — PERSONNEL RECORD ACCESSED</div>
