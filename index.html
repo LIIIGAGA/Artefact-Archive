@@ -780,6 +780,13 @@
     align-items: start;
   }
 
+  /* SECTION NOTE + WORK CARD */
+  .section-header + .section-note { margin-top: -32px; }
+  .section-note { font-size: 11px; color: var(--white-dim); letter-spacing: 0.12em; margin-bottom: 32px; }
+  .work-grid { grid-template-columns: 1fr; }
+  .work-card { min-height: 220px; }
+  .work-live { color: var(--red); }
+
   @media (max-width: 768px) {
     nav { padding: 0 20px; }
     #hero, section { padding-left: 20px; padding-right: 20px; }
@@ -825,6 +832,7 @@
   <nav>
     <div class="nav-id">ARCHIVE // SUBJECT_[01]</div>
     <ul class="nav-links">
+      <li><a href="#current-work"><span class="lang-en">Work</span><span class="lang-zh">工作</span></a></li>
       <li><a href="#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a></li>
       <li><a href="#tech-index"><span class="lang-en">Tech Index</span><span class="lang-zh">技术索引</span></a></li>
       <li><a href="#dissertation"><span class="lang-en">Dissertation</span><span class="lang-zh">论文</span></a></li>
@@ -876,16 +884,58 @@
     </div>
   </section>
 
+  <!-- CURRENT WORK — 工作项目（持续迭代的放这里，完结的也放这里，标 ARCHIVED） -->
+  <section id="current-work">
+    <div class="section-header reveal">
+      <span class="section-num">// 002</span>
+      <h2 class="section-title">
+        <span class="lang-en">CURRENT WORK</span>
+        <span class="lang-zh">工作项目</span>
+      </h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="section-note reveal">
+      <span class="lang-en">// PROFESSIONAL WORK · 2026 —</span>
+      <span class="lang-zh">// 工作后的项目 · 2026 —</span>
+    </p>
+
+    <div class="category-grid work-grid">
+
+      <a href="work-001.html" class="category-card work-card reveal">
+        <img class="cat-preview" src="images/work/fdev-v1-home-desktop.jpg" alt="" loading="lazy">
+        <div class="cat-scanline"></div>
+        <div>
+          <div class="cat-index">// WORK 001 · <span class="work-live"><span class="lang-en">LIVE · V1</span><span class="lang-zh">已上线 · V1</span></span></div>
+          <h3 class="cat-title">
+            <span class="lang-en">Feagine Developer Portal</span>
+            <span class="lang-zh">擎羽开发者网站</span>
+          </h3>
+          <p class="cat-desc lang-en">Front-end layout design and design-system migration for a developer community site. Live and still evolving.</p>
+          <p class="cat-desc lang-zh">开发者社区网站的前端版式设计和设计系统迁移。已上线，持续迭代中。</p>
+        </div>
+        <div class="cat-footer">
+          <div class="cat-count"><span class="lang-en">Updated 2026.11</span><span class="lang-zh">更新于 2026.11</span></div>
+          <div class="cat-arrow">→</div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
   <!-- PROJECTS -->
   <section id="projects">
     <div class="section-header reveal">
-      <span class="section-num">// 002</span>
+      <span class="section-num">// 003</span>
       <h2 class="section-title">
         <span class="lang-en">COLLECTED WORKS</span>
         <span class="lang-zh">作品集</span>
       </h2>
       <div class="section-line"></div>
     </div>
+    <p class="section-note reveal">
+      <span class="lang-en">// STUDENT &amp; PERSONAL PROJECTS · SHENZHEN UNIVERSITY → THE BARTLETT, UCL</span>
+      <span class="lang-zh">// 学生时期的个人项目 · 深圳大学 → 伦敦大学学院巴特莱特建筑学院</span>
+    </p>
 
     <div class="category-grid">
 
@@ -967,7 +1017,7 @@
   <!-- TECH INDEX -->
   <section id="tech-index">
     <div class="section-header reveal">
-      <span class="section-num">// 003</span>
+      <span class="section-num">// 004</span>
       <h2 class="section-title">
         <span class="lang-en">TECH INDEX</span>
         <span class="lang-zh">技术索引</span>
@@ -1013,7 +1063,7 @@
   <!-- DISSERTATION -->
   <section id="dissertation">
     <div class="section-header reveal">
-      <span class="section-num">// 004</span>
+      <span class="section-num">// 005</span>
       <h2 class="section-title">
         <span class="lang-en">DISSERTATION</span>
         <span class="lang-zh">毕业论文</span>
@@ -1090,7 +1140,7 @@
   <!-- ABOUT -->
   <section id="about">
     <div class="section-header reveal">
-      <span class="section-num">// 005</span>
+      <span class="section-num">// 006</span>
       <h2 class="section-title">
         <span class="lang-en">PERSONNEL PROFILE</span>
         <span class="lang-zh">人员档案</span>
@@ -1189,7 +1239,7 @@
   <!-- CONTACT -->
   <section id="contact">
     <div class="section-header reveal">
-      <span class="section-num">// 006</span>
+      <span class="section-num">// 007</span>
       <h2 class="section-title">
         <span class="lang-en">ESTABLISH CONTACT</span>
         <span class="lang-zh">联系方式</span>
