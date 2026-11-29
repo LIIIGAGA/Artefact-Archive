@@ -528,6 +528,8 @@
   .timeline-ver { font-size: 11px; letter-spacing: 0.12em; color: var(--white); }
   .timeline-item.current .timeline-ver { color: var(--red); }
   .timeline-item p { color: var(--white-dim); margin: 6px 0 0; line-height: 1.8; }
+  .phone-grid, .phone-caption { max-width: 520px; }
+  .image-slot.phone { aspect-ratio: 390 / 844; }
   .agent-file { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
   .block-content p.agent-note { font-size: 11px; color: var(--white-dim); margin-top: 14px; line-height: 1.7; }
   @media (max-width: 900px) { .process-grid { grid-template-columns: 1fr; } }
@@ -608,10 +610,25 @@
     </a>
     <div class="image-grid cols-1" style="margin-top:32px">
       <div class="image-slot">
-        <img src="images/work/fdev-v1-home-desktop.jpg" alt="Feagine developer portal home page, V1 (desktop)" width="800" height="500">
+        <img src="images/work/fdev-v1-home-desktop.jpg" alt="Feagine developer portal home page, V1, desktop" width="788" height="490">
       </div>
     </div>
-    <div class="img-caption"><span class="lang-en">// Home page, V1 · 2026.11</span><span class="lang-zh">// 首页 · V1 · 2026.11</span></div>
+    <div class="img-caption"><span class="lang-en">// Home · desktop · V1 · 2026.11</span><span class="lang-zh">// 首页 · 桌面 · V1 · 2026.11</span></div>
+    <div class="image-grid cols-1" style="margin-top:24px">
+      <div class="image-slot">
+        <img src="images/work/fdev-v1-products-desktop.jpg" alt="Product series page, V1, desktop" width="1187" height="750" loading="lazy">
+      </div>
+    </div>
+    <div class="img-caption"><span class="lang-en">// Products · desktop · V1 · 2026.11</span><span class="lang-zh">// 产品页 · 桌面 · V1 · 2026.11</span></div>
+    <div class="image-grid cols-2 phone-grid" style="margin-top:24px">
+      <div class="image-slot phone">
+        <img src="images/work/fdev-v1-home-mobile.jpg" alt="Home page, V1, mobile" width="780" height="1688" loading="lazy">
+      </div>
+      <div class="image-slot phone">
+        <img src="images/work/fdev-v1-products-mobile.jpg" alt="Product series page, V1, mobile" width="780" height="1688" loading="lazy">
+      </div>
+    </div>
+    <div class="img-caption phone-caption"><span class="lang-en">// Home and products · mobile · V1 · 2026.11</span><span class="lang-zh">// 首页和产品页 · 手机 · V1 · 2026.11</span></div>
   </div>
 </div>
 
