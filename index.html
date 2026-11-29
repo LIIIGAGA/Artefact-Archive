@@ -799,7 +799,7 @@
 
   /* 浅色模式换一张个人照片，深色模式保持原来的 */
   .hero-photo--light { display: none; }
-  html[data-theme="light"] .hero-photo--light { display: block; }
+  html[data-theme="light"] .hero-photo--light { display: block; object-position: 50% 12%; } /* 裁切往上取，头顶上方留出空间 */
   html[data-theme="light"] .hero-photo--dark { display: none; }
   /* ── 主题：浅色模式（版式规范：默认深色；浅色用冷灰，不用米黄） ── */
   html[data-theme="light"] {
