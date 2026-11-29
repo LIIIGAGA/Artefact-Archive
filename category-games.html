@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<script>/* 主题：默认深色，记住访客的选择 */try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root { --red: #E3000F; --red-dim: #7A0008; --white: #F0EDE8; --white-dim: #888880; --bg: #080808; --bg2: #111111; --bg3: #1A1A1A; --border: #2A2A2A; --mono: 'JetBrains Mono', monospace; --sans: 'Space Grotesk', sans-serif; }
@@ -31,7 +32,7 @@
   .nav-id { font-size: 11px; color: var(--red); letter-spacing: 0.12em; text-transform: uppercase; }
   .cat-hero { padding: 120px 80px 64px; border-bottom: 1px solid var(--border); }
   .cat-hero-label { font-size: 11px; color: var(--red); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px; }
-  .cat-hero-title { font-family: var(--sans); font-size: clamp(48px, 8vw, 88px); font-weight: 700; line-height: 0.92; letter-spacing: -0.03em; color: var(--white); margin-bottom: 20px; }
+  .cat-hero-title { font-family: var(--sans); font-size: clamp(48px, 8vw, 88px); font-weight: 700; line-height: 1.1; /* 版式规范：大标题行距 1.1 */ letter-spacing: -0.03em; color: var(--white); margin-bottom: 20px; }
   .cat-hero-desc { font-size: 13px; color: var(--white-dim); max-width: 560px; line-height: 1.9; }
   .projects-list { padding: 0 80px; }
   .project-row { display: grid; grid-template-columns: 80px 1fr auto; gap: 40px; align-items: center; padding: 32px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: inherit; transition: background 0.2s; position: relative; }
@@ -100,6 +101,23 @@
   @media (max-width: 768px) {
     .featured-tag { top: 24px; font-size: 9px; padding: 2px 7px; }
   }
+
+  /* ── 主题：浅色模式（版式规范：默认深色；浅色用冷灰，不用米黄） ── */
+  html[data-theme="light"] {
+    --red: #C8000D; --red-dim: #E39BA1;
+    --white: #121418; --white-dim: #565C66;
+    --bg: #E7EAEE; --bg2: #DCE0E5; --bg3: #CFD4DB; --border: #BFC5CE;
+    color-scheme: light;
+  }
+  html[data-theme="light"] nav { background: rgba(231, 234, 238, 0.92); }
+  html[data-theme="light"] .lang-btn.active { color: #FFFFFF; }
+  .nav-tools { display: flex; align-items: center; gap: 8px; }
+  .theme-btn { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; padding: 4px 10px; background: transparent; color: var(--white-dim); border: 1px solid var(--border); cursor: pointer; transition: color 0.2s, border-color 0.2s; }
+  .theme-btn:hover { color: var(--white); border-color: var(--white-dim); }
+  .theme-btn:focus-visible, .lang-btn:focus-visible { outline: 1px solid var(--red); outline-offset: 2px; }
+  .theme-btn .to-dark { display: none; }
+  html[data-theme="light"] .theme-btn .to-dark { display: inline; }
+  html[data-theme="light"] .theme-btn .to-light { display: none; }
 </style>
 </head>
 <body>
@@ -112,10 +130,10 @@
 <nav>
   <a href="index.html" class="nav-back"><span class="lang-en">← Archive</span><span class="lang-zh">← 返回档案库</span></a>
   <div class="nav-id"><span class="lang-en">CATEGORY 02 // GAMES</span><span class="lang-zh">分类 02 // 游戏</span></div>
-  <div class="lang-toggle">
+  <div class="nav-tools"><div class="lang-toggle">
       <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
       <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">中文</button>
-    </div>
+    </div><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch colour mode / 切换深浅色"><span class="to-light"><span class="lang-en">LIGHT</span><span class="lang-zh">浅色</span></span><span class="to-dark"><span class="lang-en">DARK</span><span class="lang-zh">深色</span></span></button></div>
 </nav>
 
 <div class="cat-hero reveal">
@@ -205,6 +223,20 @@
   const savedLang = localStorage.getItem('lang') || 'en';
   setLang(savedLang);
 
+</script>
+<script>
+  /* 主题切换按钮 */
+  (function () {
+    var btn = document.getElementById('themeBtn'); if (!btn) return;
+    var root = document.documentElement;
+    function sync() { btn.setAttribute('aria-pressed', String(root.dataset.theme === 'light')); }
+    btn.addEventListener('click', function () {
+      if (root.dataset.theme === 'light') { delete root.dataset.theme; try { localStorage.setItem('theme', 'dark'); } catch (e) {} }
+      else { root.dataset.theme = 'light'; try { localStorage.setItem('theme', 'light'); } catch (e) {} }
+      sync();
+    });
+    sync();
+  })();
 </script>
 </body>
 </html>

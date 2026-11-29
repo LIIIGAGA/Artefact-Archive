@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<script>/* 主题：默认深色，记住访客的选择 */try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -135,7 +136,7 @@
     font-family: var(--sans);
     font-size: clamp(36px, 6vw, 72px);
     font-weight: 700;
-    line-height: 0.95;
+    line-height: 1.1; /* 版式规范：大标题行距 1.1，中英混排不重叠 */
     letter-spacing: -0.02em;
     color: var(--white);
     margin-bottom: 24px;
@@ -529,11 +530,29 @@
   .timeline-item.current .timeline-ver { color: var(--red); }
   .timeline-item p { color: var(--white-dim); margin: 6px 0 0; line-height: 1.8; }
   .phone-grid, .phone-caption { max-width: 520px; }
-  .image-slot.phone { aspect-ratio: 390 / 844; }
+  .image-slot.phone { aspect-ratio: 350 / 758; }
+  .video-slot video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .agent-file { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
   .block-content p.agent-note { font-size: 11px; color: var(--white-dim); margin-top: 14px; line-height: 1.7; }
   @media (max-width: 900px) { .process-grid { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { .live-badge::before { animation: none; } }
+
+  /* ── 主题：浅色模式（版式规范：默认深色；浅色用冷灰，不用米黄） ── */
+  html[data-theme="light"] {
+    --red: #C8000D; --red-dim: #E39BA1;
+    --white: #121418; --white-dim: #565C66;
+    --bg: #E7EAEE; --bg2: #DCE0E5; --bg3: #CFD4DB; --border: #BFC5CE;
+    color-scheme: light;
+  }
+  html[data-theme="light"] nav { background: rgba(231, 234, 238, 0.92); }
+  html[data-theme="light"] .lang-btn.active { color: #FFFFFF; }
+  .nav-tools { display: flex; align-items: center; gap: 8px; }
+  .theme-btn { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; padding: 4px 10px; background: transparent; color: var(--white-dim); border: 1px solid var(--border); cursor: pointer; transition: color 0.2s, border-color 0.2s; }
+  .theme-btn:hover { color: var(--white); border-color: var(--white-dim); }
+  .theme-btn:focus-visible, .lang-btn:focus-visible { outline: 1px solid var(--red); outline-offset: 2px; }
+  .theme-btn .to-dark { display: none; }
+  html[data-theme="light"] .theme-btn .to-dark { display: inline; }
+  html[data-theme="light"] .theme-btn .to-light { display: none; }
 </style>
 </head>
 <body>
@@ -553,10 +572,10 @@
 <nav>
   <a href="index.html#current-work" class="nav-back">← Back to Archive</a>
   <div class="nav-id">WORK / 001</div>
-  <div class="lang-toggle">
+  <div class="nav-tools"><div class="lang-toggle">
       <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
       <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">中文</button>
-    </div>
+    </div><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch colour mode / 切换深浅色"><span class="to-light"><span class="lang-en">LIGHT</span><span class="lang-zh">浅色</span></span><span class="to-dark"><span class="lang-en">DARK</span><span class="lang-zh">深色</span></span></button></div>
 </nav>
 
 <!-- ═══════════════════════════════════════════
@@ -609,26 +628,26 @@
       <span class="lang-en">Visit the live site</span><span class="lang-zh">访问线上网站</span> <span class="arrow">↗</span>
     </a>
     <div class="image-grid cols-1" style="margin-top:32px">
-      <div class="image-slot">
-        <img src="images/work/fdev-v1-home-desktop.jpg" alt="Feagine developer portal home page, V1, desktop" width="788" height="490">
+      <div class="image-slot video-slot">
+        <video class="work-video" src="videos/work/fdev-v1-home-intro-desktop.mp4" poster="images/work/fdev-v1-home-intro-desktop-poster.jpg" width="788" height="490" muted loop playsinline preload="metadata" aria-label="Home page opening animation, desktop"></video>
       </div>
     </div>
-    <div class="img-caption"><span class="lang-en">// Home · desktop · V1 · 2026.11</span><span class="lang-zh">// 首页 · 桌面 · V1 · 2026.11</span></div>
+    <div class="img-caption"><span class="lang-en">// Home · opening animation · desktop · V1 · 2026.11</span><span class="lang-zh">// 首页 · 开场动画 · 桌面 · V1 · 2026.11</span></div>
     <div class="image-grid cols-1" style="margin-top:24px">
-      <div class="image-slot">
-        <img src="images/work/fdev-v1-products-desktop.jpg" alt="Product series page, V1, desktop" width="1187" height="750" loading="lazy">
+      <div class="image-slot video-slot">
+        <video class="work-video" src="videos/work/fdev-v1-nav-desktop.mp4" poster="images/work/fdev-v1-nav-desktop-poster.jpg" width="788" height="490" muted loop playsinline preload="metadata" aria-label="Scrolling the products page, then switching sections and tabs, desktop"></video>
       </div>
     </div>
-    <div class="img-caption"><span class="lang-en">// Products · desktop · V1 · 2026.11</span><span class="lang-zh">// 产品页 · 桌面 · V1 · 2026.11</span></div>
+    <div class="img-caption"><span class="lang-en">// Products → applications → tabs · desktop · red ring = click</span><span class="lang-zh">// 产品页滚动 → 应用 → 切换选项卡 · 桌面 · 红圈为点击位置</span></div>
     <div class="image-grid cols-2 phone-grid" style="margin-top:24px">
-      <div class="image-slot phone">
-        <img src="images/work/fdev-v1-home-mobile.jpg" alt="Home page, V1, mobile" width="780" height="1688" loading="lazy">
+      <div class="image-slot phone video-slot">
+        <video class="work-video" src="videos/work/fdev-v1-home-intro-mobile.mp4" poster="images/work/fdev-v1-home-intro-mobile-poster.jpg" width="350" height="758" muted loop playsinline preload="metadata" aria-label="Home page opening animation, mobile"></video>
       </div>
-      <div class="image-slot phone">
-        <img src="images/work/fdev-v1-products-mobile.jpg" alt="Product series page, V1, mobile" width="780" height="1688" loading="lazy">
+      <div class="image-slot phone video-slot">
+        <video class="work-video" src="videos/work/fdev-v1-nav-mobile.mp4" poster="images/work/fdev-v1-nav-mobile-poster.jpg" width="350" height="758" muted loop playsinline preload="metadata" aria-label="Scrolling products and navigating with the mobile menu"></video>
       </div>
     </div>
-    <div class="img-caption phone-caption"><span class="lang-en">// Home and products · mobile · V1 · 2026.11</span><span class="lang-zh">// 首页和产品页 · 手机 · V1 · 2026.11</span></div>
+    <div class="img-caption phone-caption"><span class="lang-en">// Opening animation · menu and tabs · mobile</span><span class="lang-zh">// 开场动画 · 菜单和选项卡 · 手机</span></div>
   </div>
 </div>
 
@@ -824,6 +843,20 @@
     });
   });
 
+
+  // 动图：进入视口才播放；系统开启「减少动态效果」时不自动播放，改为显示播放控件
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const videoObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const v = entry.target;
+      if (entry.isIntersecting) { v.play().catch(() => { v.controls = true; }); }
+      else { v.pause(); }
+    });
+  }, { threshold: 0.25 });
+  document.querySelectorAll('.work-video').forEach(v => {
+    if (reduceMotion) { v.controls = true; } else { videoObserver.observe(v); }
+  });
+
   lightboxClose.addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', event => {
     if (event.target === lightbox) closeLightbox();
@@ -832,6 +865,20 @@
     if (event.key === 'Escape') closeLightbox();
   });
 
+</script>
+<script>
+  /* 主题切换按钮 */
+  (function () {
+    var btn = document.getElementById('themeBtn'); if (!btn) return;
+    var root = document.documentElement;
+    function sync() { btn.setAttribute('aria-pressed', String(root.dataset.theme === 'light')); }
+    btn.addEventListener('click', function () {
+      if (root.dataset.theme === 'light') { delete root.dataset.theme; try { localStorage.setItem('theme', 'dark'); } catch (e) {} }
+      else { root.dataset.theme = 'light'; try { localStorage.setItem('theme', 'light'); } catch (e) {} }
+      sync();
+    });
+    sync();
+  })();
 </script>
 </body>
 </html>
